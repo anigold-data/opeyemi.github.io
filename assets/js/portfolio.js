@@ -59,18 +59,38 @@ tabs.forEach((tab) => {
 });
 
 if (contactForm && formMessage) {
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const form = event.currentTarget;
-    const name = form.elements.name.value.trim();
-    const email = form.elements.email.value.trim();
-    const message = form.elements.message.value.trim();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    const submitButton = form.querySelector('button[type="submit"]');
 
-    formMessage.textContent = "Opening your email app…";
-    window.location.href = `mailto:aniwurakehinde@gmail.com?subject=${subject}&body=${body}`;
+    formMessage.textContent = "Sending your message…";
+    formMessage.classList.remove("is-error");
+    form.setAttribute("aria-busy", "true");
+    submitButton.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Submission failed");
+      }
+
+      form.reset();
+      formMessage.textContent = "Thanks, your message has been sent.";
+    } catch (error) {
+      formMessage.textContent = "Sorry, your message could not be sent. Please try again or email me directly.";
+      formMessage.classList.add("is-error");
+    } finally {
+      form.removeAttribute("aria-busy");
+      submitButton.disabled = false;
+    }
   });
 }
 

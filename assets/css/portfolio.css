@@ -745,6 +745,12 @@ section {
   color:var(--clay);
   font-size:.72rem;
 }
+.form-message.is-error {
+  color:#9b2c2c;
+}
+.form-botcheck {
+  display:none;
+}
 .site-footer {
   padding:26px 0 31px;
   border-top:1px solid var(--line);

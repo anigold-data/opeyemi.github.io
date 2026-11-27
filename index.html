@@ -65,7 +65,7 @@
                 →
               </span>
             </a>
-            <a class="button" href="https://drive.google.com/file/d/1knN37yVOgwxO28f-pZoOE2vgWw3gscJ2/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <a class="button" href="https://drive.google.com/file/d/1Gc6-rVnt0F8PiHKcc8vqhuDKHX_4eDR0/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               Download Resume
               <span class="arrow" aria-hidden="true">
                 ↗
@@ -182,7 +182,7 @@
               Data &amp; BI
             </button>
             <button class="filter-tab" type="button" data-filter="cloud" aria-pressed="false">
-              Cloud &amp; automation
+              Cloud &amp; Automation
             </button>
             <button class="filter-tab" type="button" data-filter="sql" aria-pressed="false">
               SQL / Databases
@@ -848,7 +848,10 @@
               </span>
             </a>
           </div>
-          <form class="contact-form" id="contact-form">
+          <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="d4e7089c-95e3-4e8f-b5b7-15e854133b61">
+            <input type="hidden" name="subject" value="New portfolio enquiry">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="form-botcheck" aria-hidden="true">
             <label for="name">
               Your name
               <input id="name" name="name" type="text" autocomplete="name" required>
@@ -859,11 +862,10 @@
             </label>
             <label for="message">
               What would you like to discuss?
-              <textarea id="message" name="message" required>
-              </textarea>
+              <textarea id="message" name="message" required></textarea>
             </label>
             <button class="button solid" type="submit">
-              Draft email
+              Send
               <span class="arrow" aria-hidden="true">
                 ↗
               </span>

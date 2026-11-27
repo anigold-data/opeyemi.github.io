@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AWS billing analysis case study by Opeyemi Aniwura.">
+    <title>AWS Billing Analysis — Opeyemi Aniwura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/portfolio.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="../index.html" aria-label="Opeyemi Aniwura, home"><span class="wordmark-mark" aria-hidden="true">O</span> Opeyemi Aniwura</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <nav class="primary-nav" id="site-navigation" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#capabilities">Skills</a><a href="../index.html#contact">Let’s talk ↗</a></nav>
+      </div>
+    </header>
+
+    <main class="shell case-page">
+      <div class="case-topbar"><a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> Back to projects</a><span class="eyebrow">Case study / Power BI · FinOps</span></div>
+
+      <section class="case-hero" aria-labelledby="case-title">
+        <div>
+          <p class="eyebrow">Cloud cost intelligence</p>
+          <h1 id="case-title">AWS billing analysis</h1>
+          <p class="case-lede">A governed Power BI semantic model built from a synthetic AWS Cost and Usage Report (CUR) to analyse cloud spend across accounts, services, regions, teams and business units.</p>
+          <div class="case-stat-grid" aria-label="Project facts">
+            <div class="case-stat"><strong>850K+</strong><span>cost and usage rows reviewed</span></div>
+            <div class="case-stat"><strong>6</strong><span>business-unit RLS roles</span></div>
+            <div class="case-stat"><strong>4–10 ms</strong><span>sampled DAX query execution time</span></div>
+          </div>
+        </div>
+        <a class="project-image case-image-hero">
+          <img src="../images/aws_erd.jpg" alt="Executive dashboard for AWS billing analysis">
+        </a>
+      </section>
+
+      <section class="case-section" aria-labelledby="context-title">
+        <div><p class="eyebrow">Project context</p><h2 id="context-title">A structured approach to cloud cost analytics, reporting and governance.</h2></div>
+        <div>
+          <p>The project simulates an AWS CUR export using completely synthetic data. Its purpose was to recreate the kind of reporting and semantic model used for cloud cost analysis while applying modelling, governance and development practices used in a production BI environment.</p>
+          <div class="tags" aria-label="Project tools"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">DAX</span><span class="tag">Tabular Editor 3</span><span class="tag">DAX Studio</span><span class="tag">VertiPaq Analyzer</span><span class="tag">GitHub Actions</span></div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="model-title">
+        <div><p class="eyebrow">Data model &amp; reporting</p><h2 id="model-title">A star schema that connects cost, usage and ownership.</h2></div>
+        <div>
+          <div class="analysis-steps">
+            <article class="analysis-step"><span>Data model</span><h3>Fact and dimensions</h3><p>A central cost-and-usage fact table is linked to date, account, service, region, resource, pricing model, usage, team, project and environment dimensions.</p></article>
+            <article class="analysis-step"><span>Measures</span><h3>FinOps KPIs</h3><p>Core, time-intelligence, variance and FinOps measures cover spend, usage, commitment coverage, savings rate and cost contribution.</p></article>
+            <article class="analysis-step"><span>Report</span><h3>4 Power BI report pages</h3><p>Executive Summary, Cost by Service &amp; Region, Business Unit Deep Dive, and Pricing Model Mix provide linked reporting views.</p></article>
+            <article class="analysis-step"><span>Method</span><h3>DAX measures</h3><p>The DAX measures are stored in a dedicated measure table and grouped into display folders, making them easier to locate, reuse and maintain within the semantic model.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="security-title">
+        <div><p class="eyebrow">Security &amp; governance</p><h2 id="security-title">Data access was designed around business needs and security requirements.</h2></div>
+        <div>
+          <div class="case-callout"><p class="eyebrow">Access controls</p><h3>Security is a core part of the model design, with access controlled at both row and object levels.</h3><p>RLS roles were created and tested for Engineering, Data Platform, Marketing, Shared Services, Finance and Executive. Finance remains unrestricted at row level to support cross-business-unit chargeback and cost-allocation reporting.</p></div>
+          <ul class="case-list"><li>RLS restricts views by business unit for the relevant roles.</li><li>OLS limits access to <code>amortized_cost</code> and <code>linked_account_id</code> to Finance and Executive users.</li><li>Tabular Editor Best Practice Analyzer checks are enforced through GitHub Actions on pull requests.</li></ul>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="performance-title">
+        <div><p class="eyebrow">Performance review</p><h2 id="performance-title">Improved model performance through storage and query optimisation by leveraging the VertiPaq Analyzer.</h2></div>
+        <div class="analysis-steps">
+          <article class="analysis-step"><span>Unit rate</span><h3>99.90% lower cardinality</h3><p>Rounding to two decimal places reduced column storage by 94.35% while retaining the required reporting precision.</p></article>
+          <article class="analysis-step"><span>Unblended cost</span><h3>87.21% lower cardinality</h3><p>The same precision treatment reduced storage by 64.63%.</p></article>
+          <article class="analysis-step"><span>Amortized cost</span><h3>87.28% lower cardinality</h3><p>Column storage reduced by 64.64% after rounding.</p></article>
+          <article class="analysis-step"><span>Query timings</span><h3>No material bottleneck found</h3><p>Monthly trend, committed-spend ratio and service-by-region queries completed in approximately 4–10 ms.</p></article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="visuals-title">
+        <div><p class="eyebrow">Analysis presentation</p><h2 id="visuals-title">A closer look at the model and report.</h2></div>
+        <div class="image-slot-grid">
+          <figure class="case-figure"><a class="project-image case-analysis-image" href="../images/projects/aws-billing/architecture.png" target="_blank" rel="noopener noreferrer"><img src="../images/projects/aws-billing/architecture.png" alt="AWS billing analysis architecture diagram"></a><figcaption><span>Architecture for the AWS billing analysis solution.</span><a class="image-view-link" href="../images/projects/aws-billing/architecture.png" target="_blank" rel="noopener noreferrer">View image</a></figcaption></figure>
+          <figure class="case-figure"><a class="project-image case-analysis-image" href="../images/projects/aws-billing/performance-analysis.png" target="_blank" rel="noopener noreferrer"><img src="../images/projects/aws-billing/performance-analysis.png" alt="Performance analysis for the AWS billing semantic model"></a><figcaption><span>Performance analysis evidence for the semantic model.</span><a class="image-view-link" href="../images/projects/aws-billing/performance-analysis.png" target="_blank" rel="noopener noreferrer">View image</a></figcaption></figure>
+          <figure class="case-figure"><a class="project-image case-analysis-image" href="../images/projects/aws-billing/report-page.png" target="_blank" rel="noopener noreferrer"><img src="../images/projects/aws-billing/report-page.png" alt="AWS billing dashboard report page"></a><figcaption><span>A dashboard page showing the AWS billing analysis in use.</span><a class="image-view-link" href="../images/projects/aws-billing/report-page.png" target="_blank" rel="noopener noreferrer">View image</a></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="delivery-title">
+        <div><p class="eyebrow">Delivery &amp; limitations</p><h2 id="delivery-title">Automated model validation and project limitations.</h2></div>
+        <div>
+          <ul class="case-list">
+            <li>The CI workflow uses the Tabular Editor CLI to run Best Practice Analyzer checks whenever a pull request is submitted. The CD workflow exports and versions the model metadata whenever changes are merged into the main branch.</li>
+            <li>The model was not deployed to a live Power BI workspace due to licensing limitations. The project uses synthetic AWS billing data and surrogate integer keys to demonstrate data modelling, reporting and performance optimisation practices.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="case-footer-cta"><h2>Want to see more of the portfolio?</h2><div class="case-footer-actions"><a class="button solid" href="../index.html#work">Back to projects <span class="arrow" aria-hidden="true">→</span></a><a class="button repository-link" href="https://github.com/anigold-data/AWS_Billing_Analysis.git" target="_blank" rel="noopener noreferrer">View Repository</a></div></div>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-inner"><span>© <span id="year"></span> Opeyemi Aniwura.</span><div class="socials"><a href="https://github.com/anigold-data" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/opeyemi-aniwura-m-sc-868235170" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:aniwurakehinde@gmail.com">Email</a></div></div></footer>
+    <script src="../assets/js/portfolio.js" defer></script>
+  </body>
+</html>

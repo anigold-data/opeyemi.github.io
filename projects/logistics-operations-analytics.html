@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Logistics operations analytics case study by Opeyemi Aniwura.">
+    <title>Logistics Operations Analytics — Opeyemi Aniwura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/portfolio.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="../index.html" aria-label="Opeyemi Aniwura, home"><span class="wordmark-mark" aria-hidden="true">O</span> Opeyemi Aniwura</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <nav class="primary-nav" id="site-navigation" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#capabilities">Skills</a><a href="../index.html#contact">Let’s talk ↗</a></nav>
+      </div>
+    </header>
+
+    <main class="shell case-page">
+      <div class="case-topbar"><a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> Back to projects</a><span class="eyebrow">Case study / SQL warehouse</span></div>
+
+      <section class="case-hero" aria-labelledby="case-title">
+        <div>
+          <p class="eyebrow">Northgate Retail / RDC operations</p>
+          <h1 id="case-title">Logistics operations analytics</h1>
+          <p class="case-lede">An SQL Server data warehouse that consolidates route, shipment, dispatch and pallet audit data from multiple sources into a unified reporting model for a fictional regional distribution centre.</p>
+          <div class="case-stat-grid" aria-label="Project facts"><div class="case-stat"><strong>4</strong><span>raw operational source extracts</span></div><div class="case-stat"><strong>3 layers</strong><span>bronze, silver and gold</span></div><div class="case-stat"><strong>3 zones</strong><span>ambient, chiller and freezer</span></div></div>
+        </div>
+        <div class="case-hero-diagram" role="img" aria-label="Logistics data flow from transport systems and audit reporting to a SQL warehouse">
+          <div class="diagram-node"><span>Route planning</span><strong>Microlise TMS</strong></div><div class="diagram-connector"></div>
+          <div class="diagram-node"><span>Shipment execution</span><strong>Manhattan Transport Solutions</strong></div><div class="diagram-connector"></div>
+          <div class="diagram-node"><span>Dispatch &amp; audit</span><strong>TSL and pallet counts</strong></div><div class="diagram-connector"></div>
+          <div class="diagram-node"><span>Analytics</span><strong>SQL Server warehouse</strong></div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="context-title">
+        <div><p class="eyebrow">Project context</p><h2 id="context-title">Integrate data from independent operational systems.</h2></div>
+        <div>
+          <p>Northgate Retail is a fictional regional distribution centre where route planning, shipment management, dispatch and pallet auditing are handled by separate systems. 
+            This project demonstrates how data from these systems can be consolidated, reconciled and transformed into a reliable model for reporting and analysis.</p>
+          <p>It is important to note that all datasets are synthetic and randomly generated for demonstration purposes. 
+            The referenced systems serve only as a guide for modelling the source data structures and most importantly, no actual employer, vendor or operational data is used.</p>
+          <div class="tags"><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">Medallion architecture</span><span class="tag">Star schema</span><span class="tag">Kimball modelling</span><span class="tag">Python</span><span class="tag">Faker</span><span class="tag">pandas</span></div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="questions-title">
+        <div><p class="eyebrow">Questions designed into the model</p><h2 id="questions-title">A warehouse with a clear operational purpose.</h2></div>
+        <div><ul class="case-list"><li>What proportion of deliveries arrive on time, and which routes or depots underperform?</li><li>How often are dispatches delayed, and by how much?</li><li>What is the expected-versus-loaded pallet variance by route, and how does it relate to claims?</li><li>Do pallet-audit discrepancies correlate with high-delay days?</li></ul></div>
+      </section>
+
+      <section class="case-section" aria-labelledby="architecture-title">
+        <div><p class="eyebrow">DataWarehouse architecture</p><h2 id="architecture-title">Preserve the raw source datasets and then prepare them for analysis.</h2></div>
+        <div class="analysis-steps">
+          <article class="analysis-step"><span>Bronze</span><h3>Keep raw extracts intact</h3>
+            <p>This Layer preserves the raw data extracts in their original form, allowing the pipeline to be rerun whenever business rules or transformation logic change.</p>
+          </article>
+          <article class="analysis-step"><span>Silver</span><h3>Clean and conform</h3>
+            <p>Data is standardised, deduplicated and conformed in this layer before it is used for analysis.</p>
+          </article>
+          <article class="analysis-step"><span>Gold</span><h3>Create the star schema</h3><p>The Dimensions and fact views provide a reporting-ready layer for logistics questions.</p></article>
+          <article class="analysis-step"><span>Testability</span><h3>Make assumptions clear</h3>
+            <p>Checks for unmatched records, missing keys and relationship cardinality are used to validate data integrity throughout the warehouse, rather than focusing solely on the final reporting outputs.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="sources-title">
+        <div><p class="eyebrow">Dataset Sources</p><h2 id="sources-title">Four source datasets, each representing a different operational process.</h2></div>
+        <figure class="case-figure"><div class="warehouse-presentation"><article><span>Microlise</span><strong>Route<br>stops</strong></article>
+          <article><span>Manhattan</span><strong>Shipments<br>&amp; pallets</strong></article><article><span>TSL</span><strong>Dispatch<br>manifests</strong></article><article><span>Internal audit</span><strong>Region-level<br>counts</strong></article></div><figcaption>Raw source systems land in bronze tables before standardisation and modelling.</figcaption></figure>
+      </section>
+
+      <section class="case-section" aria-labelledby="model-title">
+        <div><p class="eyebrow">Gold-layer model</p><h2 id="model-title">Organising operational data into fact and dimension tables.</h2></div>
+        <div>
+          <p>The Gold layer organises data into fact and dimension tables for analysing routes, shipments, dispatches and pallet audits. Each fact table represents a specific operational activity at a clearly defined level of detail.</p>
+          <p>Pallet audits are linked to the date dimension but not to the route dimension because they record daily stock counts within warehouse zones rather than individual routes or shipments.</p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="quality-title">
+        <div><p class="eyebrow">Data quality work</p><h2 id="quality-title">Identifying and correcting data quality issues.</h2></div>
+        <div class="analysis-steps">
+          <article class="analysis-step"><span>Duplicates</span><h3>Remove duplicate records</h3><p>Exact duplicate route-stop rows are removed in the silver layer using <code>ROW_NUMBER()</code>, ensuring only one record is retained per stop..</p></article>
+          <article class="analysis-step"><span>Dates &amp; text</span><h3>Standardise before joining</h3><p>The TSL dataset date formats are converted consistently and text casing standardised to ensure consistency across datasets.</p></article>
+          <article class="analysis-step"><span>Data Integrity</span><h3>Identify and exclude invalid records</h3><p>Six cancelled manifests with no matching records were identified and excluded from the dispatch fact table because no actual dispatch took place.</p></article>
+          <article class="analysis-step"><span>Missing values</span><h3>Recover missing store codes</h3><p>Missing store codes are populated using verified store names and their corresponding store codes, ensuring accuracy without making assumptions.</p></article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="limitations-title">
+        <div><p class="eyebrow">Known limitations</p><h2 id="limitations-title">Identifying and documenting data inconsistencies.</h2></div>
+        <div><div class="case-callout"><p class="eyebrow">Business rule</p><h3>Arrival times are only considered valid for completed stops.</h3>
+          <p>Some records contain an actual arrival time even though the stop is marked as incomplete, while some completed stops have no arrival time. 
+            This reflects potential delays between arrival records and status updates in transport systems. 
+            A business rule is therefore documented to handle these inconsistencies during data transformation.</p>
+          </div>
+            <ul class="case-list">
+              <li>Some routes contain different vehicle registration numbers, which is not considered operationally realistic in this scenario. As a result, vehicle registration has not been modelled as a separate dimension.</li>
+              <li>All delivery, shipment and location data is synthetic and does not represent actual business operations or performance.</li>
+            </ul>
+          </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="visuals-title">
+        <div><p class="eyebrow">Analysis presentation</p><h2 id="visuals-title">A closer look at the data schema</h2></div>
+        <div class="image-slot-grid">
+          <figure class="case-figure"><a class="project-image case-analysis-image" href="../images/projects/logistics_operations/architecture.png" target="_blank" rel="noopener noreferrer">
+            <img src="../images/projects/logistics_operations/architecture.png" alt="AWS billing analysis architecture diagram"></a><figcaption><span>Architecture for the AWS billing analysis solution.</span><a class="image-view-link" href="../images/projects/aws-billing/architecture.png" target="_blank" rel="noopener noreferrer">View image</a></figcaption></figure>
+          <figure class="case-figure"><a class="project-image case-analysis-image" href="../images/projects/logistics_operations/performance-analysis.png" target="_blank" rel="noopener noreferrer">
+            <img src="../images/projects/logistics_operations/performance-analysis.png" alt="Performance analysis for the AWS billing semantic model"></a><figcaption><span>Performance analysis evidence for the semantic model.</span><a class="image-view-link" href="../images/projects/aws-billing/performance-analysis.png" target="_blank" rel="noopener noreferrer">View image</a></figcaption></figure>
+        </div>
+      </section>
+
+      <div class="case-footer-cta"><h2>Want to see more of the portfolio?</h2><a class="button solid" href="../index.html#work">Back to projects <span class="arrow" aria-hidden="true">→</span></a></div>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-inner"><span>© <span id="year"></span> Opeyemi Aniwura.</span><div class="socials"><a href="https://github.com/anigold-data" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/opeyemi-aniwura-m-sc-868235170" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:aniwurakehinde@gmail.com">Email</a></div></div></footer>
+    <script src="../assets/js/portfolio.js" defer></script>
+  </body>
+</html>

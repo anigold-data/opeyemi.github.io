@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fruit image classification case study by Opeyemi Aniwura.">
+    <title>
+      Fruit Image Classification — Opeyemi Aniwura
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/portfolio.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="../index.html" aria-label="Opeyemi Aniwura, home">
+          <span class="wordmark-mark" aria-hidden="true">
+            O
+          </span>
+          Opeyemi Aniwura
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+          Menu
+        </button>
+        <nav class="primary-nav" id="site-navigation" aria-label="Main navigation">
+          <a href="../index.html#work">
+            Projects
+          </a>
+          <a href="../index.html#experience">
+            Experience
+          </a>
+          <a href="../index.html#capabilities">
+            Skills
+          </a>
+          <a href="../index.html#contact">
+            Let’s talk ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell case-page">
+      <div class="case-topbar">
+        <a class="back-link" href="../index.html#work">
+          <span aria-hidden="true">
+            ←
+          </span>
+          Back to projects
+        </a>
+        <span class="eyebrow">
+          Case study / deep learning
+        </span>
+      </div>
+      <section class="case-hero" aria-labelledby="case-title">
+        <div>
+          <p class="eyebrow">
+            Computer vision
+          </p>
+          <h1 id="case-title">
+            Fruit image classification
+          </h1>
+          <p class="case-lede">
+            A transfer-learning project that fine-tunes AlexNet to classify fruit images across eight categories, using data augmentation and cross-validation to improve robustness.
+          </p>
+          <div class="case-stat-grid" aria-label="Project facts">
+            <div class="case-stat">
+              <strong>
+                8
+              </strong>
+              <span>
+                fruit classes
+              </span>
+            </div>
+            <div class="case-stat">
+              <strong>
+                16,800
+              </strong>
+              <span>
+                training images
+              </span>
+            </div>
+            <div class="case-stat">
+              <strong>
+                92.20%
+              </strong>
+              <span>
+                best cross-validation accuracy
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="case-hero-image">
+          <img src="../images/fruits.jpg" alt="Fruit image classification project preview">
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="context-title">
+        <div>
+          <p class="eyebrow">
+            Project context
+          </p>
+          <h2 id="context-title">
+            Classify diverse fruit images using a deep convolutional neural network.
+          </h2>
+        </div>
+        <div>
+          <p>
+            The project applies AlexNet, a deep CNN architecture with convolutional, pooling and fully connected layers, to distinguish images across eight fruit types. Transfer learning keeps the implementation focused on adapting the final layers to the classification task.
+          </p>
+          <div class="tags">
+            <span class="tag">
+              Python
+            </span>
+            <span class="tag">
+              PyTorch
+            </span>
+            <span class="tag">
+              AlexNet
+            </span>
+            <span class="tag">
+              Transfer learning
+            </span>
+            <span class="tag">
+              Cross-validation
+            </span>
+            <span class="tag">
+              Computer vision
+            </span>
+          </div>
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="data-title">
+        <div>
+          <p class="eyebrow">
+            Dataset
+          </p>
+          <h2 id="data-title">
+            A balanced image dataset across eight fruit types.
+          </h2>
+        </div>
+        <div>
+          <p>
+            The training set contains 2,100 images per class, with 103 test images per class. The categories are strawberries, oranges, bananas, mangoes, pineapples, grapes, apples and watermelon.
+          </p>
+          <div class="analysis-steps">
+            <article class="analysis-step">
+              <span>
+                Training
+              </span>
+              <h3>
+                16,800 images
+              </h3>
+              <p>
+                Eight classes with 2,100 training images each provide the base for fine-tuning.
+              </p>
+            </article>
+            <article class="analysis-step">
+              <span>
+                Testing
+              </span>
+              <h3>
+                824 images
+              </h3>
+              <p>
+                103 test images per class support evaluation outside the training process.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="preprocessing-title">
+        <div>
+          <p class="eyebrow">
+            Preparation
+          </p>
+          <h2 id="preprocessing-title">
+            Create more robust training views without altering evaluation data.
+          </h2>
+        </div>
+        <div class="analysis-steps">
+          <article class="analysis-step">
+            <span>
+              Resize
+            </span>
+            <h3>
+              227 × 227 pixels
+            </h3>
+            <p>
+              All images are resized to the input dimensions required by AlexNet.
+            </p>
+          </article>
+          <article class="analysis-step">
+            <span>
+              Augment
+            </span>
+            <h3>
+              Simulate real variation
+            </h3>
+            <p>
+              Training images use horizontal flips, rotation, colour jitter, grayscale conversion and Gaussian blur.
+            </p>
+          </article>
+          <article class="analysis-step">
+            <span>
+              Normalise
+            </span>
+            <h3>
+              Prepare tensor input
+            </h3>
+            <p>
+              Tensor conversion and normalisation provide a consistent representation for model training.
+            </p>
+          </article>
+          <article class="analysis-step">
+            <span>
+              Validate
+            </span>
+            <h3>
+              Preserve real-world evaluation
+            </h3>
+            <p>
+              Validation and test sets are not augmented, so the model is assessed against unmodified images.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="training-title">
+        <div>
+          <p class="eyebrow">
+            Training strategy
+          </p>
+          <h2 id="training-title">
+            Fine-tune the right layers and test generalisation across folds.
+          </h2>
+        </div>
+        <div>
+          <div class="case-callout">
+            <p class="eyebrow">
+              Model configuration
+            </p>
+            <h3>
+              Pre-trained AlexNet with frozen upper layers and fine-tuned final layers for eight-class classification.
+            </h3>
+            <p>
+          The training process uses 10 epochs, cross-entropy loss, SGD, batch size 32 and 5-fold cross-validation.
+            </p>
+          </div>
+          <ul class="case-list">
+            <li>
+              Load the pre-trained AlexNet model.
+            </li>
+            <li>
+              Freeze upper-layer weights and adapt the final layers to the project’s eight output classes.
+            </li>
+            <li>
+              Train and validate across five folds to evaluate robustness.
+            </li>
+            <li>
+              Save the best-performing fold for subsequent image predictions.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="results-title">
+        <div>
+          <p class="eyebrow">
+            Results
+          </p>
+          <h2 id="results-title">
+            A steady improvement across cross-validation folds.
+          </h2>
+        </div>
+        <div class="analysis-steps">
+          <article class="analysis-step">
+            <span>
+              Fold 1
+            </span>
+            <h3>
+              85.36%
+            </h3>
+            <p>
+              Initial cross-validation accuracy.
+            </p>
+          </article>
+          <article class="analysis-step">
+            <span>
+              Fold 2
+            </span>
+            <h3>
+              89.40%
+            </h3>
+            <p>
+              Improved performance in the second fold.
+            </p>
+          </article>
+          <article class="analysis-step">
+            <span>
+              Fold 3–4
+            </span>
+            <h3>
+              90.36–91.82%
+            </h3>
+            <p>
+              Continued gains through later cross-validation runs.
+            </p>
+          </article>
+          <article class="analysis-step">
+            <span>
+              Best model
+            </span>
+            <h3>
+              92.20%
+            </h3>
+            <p>
+              Fold 5 achieved the highest accuracy and was selected for persisted prediction use.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="prediction-title">
+        <div>
+          <p class="eyebrow">
+            Prediction workflow
+          </p>
+          <h2 id="prediction-title">
+            Load the strongest fold to classify new images.
+          </h2>
+        </div>
+        <div>
+          <p>
+            The best fold is saved for later use. A dedicated classification function loads the AlexNet model and returns the predicted fruit class for a supplied image, creating a straightforward path from training to individual image inference.
+          </p>
+          <div class="case-callout">
+            <p class="eyebrow">
+              Evaluation view
+            </p>
+            <h3>
+              Training accuracy, validation accuracy and a confusion matrix provide complementary views of model performance.
+            </h3>
+            <p>
+              The confusion matrix helps identify misclassification patterns and the class distinctions that remain difficult.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="case-section" aria-labelledby="future-title">
+        <div>
+          <p class="eyebrow">
+            Next steps
+          </p>
+          <h2 id="future-title">
+            Extend the evaluation before increasing model complexity.
+          </h2>
+        </div>
+        <div>
+          <p>
+            Future improvements include class-level precision, recall, F1-score and specificity, alongside larger datasets, more advanced augmentation and deeper model customisation. The current implementation is a practical foundation that can be extended to other image-classification tasks.
+          </p>
+        </div>
+      </section>
+      <div class="case-footer-cta">
+        <h2>
+          Want to see the implementation?
+        </h2>
+        <div class="case-footer-actions">
+          <a class="button solid" href="../index.html#work">
+            Back to Projects
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="button repository-link" href="https://github.com/anigold-data/Fruit_Image_Classification.git" target="_blank" rel="noopener noreferrer">View Repository</a>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>
+          ©
+          <span id="year">
+          </span>
+          Opeyemi Aniwura.
+        </span>
+        <div class="socials">
+          <a href="https://github.com/anigold-data" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/opeyemi-aniwura-m-sc-868235170" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a href="mailto:aniwurakehinde@gmail.com">
+            Email
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="../assets/js/portfolio.js" defer>
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hospital trust performance dashboard case study by Opeyemi Aniwura.">
+    <title>Hospital Trust Performance Dashboard — Opeyemi Aniwura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="../assets/css/portfolio.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="../index.html" aria-label="Opeyemi Aniwura, home"><span class="wordmark-mark" aria-hidden="true">O</span> Opeyemi Aniwura</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <nav class="primary-nav" id="site-navigation" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#capabilities">Skills</a><a href="../index.html#contact">Let’s talk ↗</a></nav>
+      </div>
+    </header>
+
+    <main class="shell case-page">
+      <div class="case-topbar"><a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> Back to projects</a><span class="eyebrow">Case study / Power BI</span></div>
+
+      <section class="case-hero" aria-labelledby="case-title">
+        <div>
+          <p class="eyebrow">Hospital trust performance dashboard</p>
+          <h1 id="case-title">Hospital trust performance dashboard</h1>
+          <p class="case-lede">A Power BI report analysing hospital trust performance from 2022 to 2025 across urgent and emergency care, bed capacity, workforce, financial performance and patient outcomes.</p>
+          <div class="case-stat-grid" aria-label="Project facts">
+            <div class="case-stat"><strong>2022–2025</strong><span>four years of data</span></div>
+            <div class="case-stat"><strong>5 pages</strong><span>of interactive PowerBI reporting</span></div>
+            <div class="case-stat"><strong>Synthetic</strong><span>project dataset</span></div>
+          </div>
+        </div>
+        <div class="case-hero-image"><img src="../images/MHS.jpg" alt="Hospital trust performance dashboard in Power BI"></div>
+      </section>
+
+      <section class="case-section" aria-labelledby="scope-title">
+        <div><p class="eyebrow">Project scope</p><h2 id="scope-title">Performance reporting across hospital operations.</h2></div>
+        <div>
+          <p>The analysis is based on a synthetic dataset generated specifically for this project to reflect typical hospital operations. Although the data does not represent an actual hospital trust, the analytical methods and reporting techniques demonstrate how healthcare data can be used to assess operational performance and support informed decision-making.</p>
+          <p>The report includes Performance Summary, Urgent &amp; Emergency Care, Acute Capacity and Flow, Workforce and Finance, and Equity and Quality pages.</p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="approach-title">
+        <div><p class="eyebrow">Data and reporting approach</p><h2 id="approach-title">Data cleaning, transformation and structuring to support analysis and reporting.</h2></div>
+        <div>
+          <p>The source data consists of CSV files covering January 2022 to December 2025. Each file was imported into Power Query and checked for duplicates, data types and missing values before being loaded into the data model.</p>
+          <ul class="case-list">
+            <li>Reviewed and corrected column data types to ensure appropriate formatting and prevent unwanted aggregation.</li>
+            <li>Checked for missing values using Power Query's Column Distribution and Column Profile tools.</li>
+            <li>Created additional date columns to support monthly calculations, day-level filtering and clearer visual presentation.</li>
+            <li>Created date keys across the admissions, outpatient and RTT referral tables to establish appropriate relationships with dim_date.</li>
+            <li>Split ArrivalDateTime into separate date and time columns to reduce cardinality and improve VertiPaq compression, and created an arrival hour column for hourly A&E analysis.</li>
+            <li>All report pages include year, month and day slicers, with additional filters for department and hospital site where applicable.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="model-title">
+        <div><p class="eyebrow">Data schema model</p><h2 id="model-title">The data model links activity, capacity, workforce and patient outcomes.</h2></div>
+        <div>
+          <p>The model contains six fact tables covering inpatient stays, A&amp;E attendances, outpatient appointments, referral-to-treatment pathways, daily bed occupancy and monthly staffing figures by department.</p>
+          <ul class="case-list">
+            <li><code>fact_admissions</code>, <code>fact_ae_attendances</code>, <code>fact_outpatient</code>, <code>fact_rtt_referrals</code>, <code>fact_bed_occupancy</code> and <code>fact_staffing</code> are loaded from CSV.</li>
+            <li><code>dim_triage</code>, Finance Bridge and KPI Scorecard are created inside Power BI to support filtering, the finance waterfall and KPI reporting.</li>
+          </ul>
+          <figure class="case-figure">
+            <a href="../images/projects/health-data-analysis/data_model.png" target="_blank" rel="noopener noreferrer"><img src="../images/projects/health-data-analysis/data_model.png" alt="Hospital trust performance data schema model"></a>
+            <figcaption><span>Hospital trust performance data schema model.</span><a class="image-view-link" href="../images/projects/health-data-analysis/data_model.png" target="_blank" rel="noopener noreferrer">View image</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="presentation-title">
+        <div><p class="eyebrow">Dashboard</p><h2 id="presentation-title">Hospital trust performance dashboard.</h2></div>
+        <figure class="case-figure">
+          <a class="project-image case-analysis-image" href="../images/projects/health-data-analysis/dashboard.png" target="_blank" rel="noopener noreferrer"><img src="../images/projects/health-data-analysis/dashboard.png" alt="Hospital trust performance dashboard showing hospital operations reporting"></a>
+          <figcaption><span>Dashboard preview.</span><a class="image-view-link" href="../images/projects/health-data-analysis/dashboard.png" target="_blank" rel="noopener noreferrer">View image</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" aria-labelledby="findings-title">
+        <div><p class="eyebrow">Key findings</p><h2 id="findings-title">The main performance patterns identified in the analysis.</h2></div>
+        <div>
+          <div class="analysis-steps">
+            <article class="analysis-step"><span>Urgent care</span><h3>A&amp;E performance remained below target</h3><p>The Trust failed to achieve the 78% interim target throughout the four-year period. Performance was particularly poor during the winter months of 2025, ranging between 47.7% and 49.2%.</p></article>
+            <article class="analysis-step"><span>Bed capacity</span><h3>Winter bed occupancy reached 99.2% to 99.3%</h3><p>Average bed occupancy stood at 85.1% in 2025, but approximately 90 days each year recorded occupancy above the 92% threshold.</p></article>
+            <article class="analysis-step"><span>Finance</span><h3>The inpatient deficit reached £5.35M</h3><p>The inpatient deficit increased from £2.5 million in 2022 to £5.35 million in 2025. The margin declined from −5.3% to −9.5%.</p></article>
+            <article class="analysis-step"><span>Readmissions</span><h3>Respiratory and General Medicine were above the control limit</h3><p>The 30-day readmission rate increased to 7.1% in 2025. Respiratory recorded 10.6% and General Medicine recorded 8.7%.</p></article>
+            <article class="analysis-step"><span>Equity</span><h3>The DNA gap was approximately 6 percentage points</h3><p>Patients in IMD deciles 1–3 recorded a DNA rate of 13.6%, compared with 7.6% among patients in IMD deciles 8–10.</p></article>
+            <article class="analysis-step"><span>Workforce</span><h3>Vacancies were linked with agency expenditure</h3><p>The vacancy rate declined to 8.7% in 2025. A positive correlation of 0.61 indicates that departments with higher vacancy rates generally incurred greater agency staffing costs.</p></article>
+          </div>
+          <div class="case-callout"><p class="eyebrow">RTT interpretation</p><h3>The reported 18-week RTT performance of 74.2% in 2025 should be interpreted with caution.</h3>
+            <p>Calculating performance by referral year excludes patients whose treatment pathways remain incomplete, potentially overstating performance for the most recent year. 
+              When calculated by the year in which treatment commenced, performance stood at 61.3%, below the 65% interim target.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="recommendations-title">
+        <div><p class="eyebrow">Recommendations</p><h2 id="recommendations-title">Priority actions from the analysis.</h2></div>
+        <div>
+          <ul class="case-list">
+            <li>Increase staffing levels and bed capacity during the winter months of December to February.</li>
+            <li>Review discharge planning and post-discharge care in General Medicine and Respiratory to address high readmission rates.</li>
+            <li>Review the cost of stays in General Medicine, Mental Health and Respiratory.</li>
+            <li>Introduce targeted appointment reminders and flexible booking options for patients from the most deprived areas.</li>
+            <li>Prioritise recruitment in Paediatrics and Oncology to reduce reliance on agency staff.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="validation-title">
+        <div><p class="eyebrow">Limits and validation</p><h2 id="validation-title">Findings are validated against the source CSV files.</h2></div>
+        <div>
+          <p>Each 2025 headline figure was independently recalculated from the source CSV files using T-SQL. These recalculated values provide reference points for checking the corresponding Power BI measures.</p>
+          <ul class="case-list">
+            <li>The dataset is synthetic and does not fully reflect the complexities of actual hospital operations.</li>
+            <li>Financial analysis is limited to inpatient activity, and agency staffing expenditure uses an assumed hourly rate of £45.</li>
+            <li>A&amp;E performance is reported at Trust level, with no departmental breakdown.</li>
+            <li>Bed occupancy and admissions datasets were generated independently, so bed days calculated from inpatient stays do not reconcile with recorded occupied beds.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="case-footer-cta">
+        <h2>Want to see more of the project?</h2>
+        <div class="case-footer-actions">
+          <a class="button solid" href="../index.html#work">Back to projects <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button repository-link" href="https://github.com/anigold-data/desktop-tutorial.git" target="_blank" rel="noopener noreferrer">View Repository</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-inner"><span>© <span id="year"></span> Opeyemi Aniwura.</span><div class="socials"><a href="https://github.com/anigold-data" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/opeyemi-aniwura-m-sc-868235170" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:aniwurakehinde@gmail.com">Email</a></div></div></footer>
+    <script src="../assets/js/portfolio.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A/B testing projects by Opeyemi Aniwura.">
+    <title>A/B Testing Projects — Opeyemi Aniwura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/portfolio.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="../index.html" aria-label="Opeyemi Aniwura, home"><span class="wordmark-mark" aria-hidden="true">O</span> Opeyemi Aniwura</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <nav class="primary-nav" id="site-navigation" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#capabilities">Skills</a><a href="../index.html#contact">Let’s talk ↗</a></nav>
+      </div>
+    </header>
+
+    <main class="shell case-page cloud-collection-page">
+      <div class="case-topbar"><a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> Back to projects</a><span class="eyebrow">Collection / experimentation</span></div>
+
+      <section class="case-hero" aria-labelledby="collection-title">
+        <div>
+          <p class="eyebrow">A/B testing projects</p>
+          <h1 id="collection-title">Experiment results turned into clear decisions.</h1>
+          <p class="case-lede">Two controlled experiments assessing whether a new landing page and a marketing campaign changed customer conversion, revenue and sales.</p>
+          <div class="case-stat-grid" aria-label="Shared project approach">
+            <div class="case-stat"><strong>882,579</strong><span>visitors and users analysed</span></div>
+            <div class="case-stat"><strong>95% CI</strong><span>uncertainty reported with each result</span></div>
+            <div class="case-stat"><strong>2 tests</strong><span>product and marketing decisions</span></div>
+          </div>
+        </div>
+        <div class="case-hero-diagram" role="img" aria-label="A/B testing flow from hypothesis through randomised groups to statistical decision">
+          <div class="diagram-node"><span>Hypothesis</span><strong>Define the decision</strong></div><div class="diagram-connector"></div>
+          <div class="diagram-node"><span>Randomise</span><strong>Control and treatment</strong></div><div class="diagram-connector"></div>
+          <div class="diagram-node"><span>Measure</span><strong>Conversion and value</strong></div><div class="diagram-connector"></div>
+          <div class="diagram-node"><span>Decide</span><strong>Roll out or continue</strong></div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="approach-title">
+        <div><p class="eyebrow">Shared approach</p><h2 id="approach-title">Test the difference, then explain what it means for the business.</h2></div>
+        <div>
+          <p>Both studies begin by checking the data and the randomised split. They then use power analysis, two-sided two-proportion z-tests and 95% Newcomb confidence intervals to evaluate conversion. The analysis finishes by translating the statistical result into incremental sales or revenue.</p>
+          <div class="tags" aria-label="Shared methods"><span class="tag">Python</span><span class="tag">Data quality checks</span><span class="tag">SRM check</span><span class="tag">Power analysis</span><span class="tag">Two-proportion z-test</span><span class="tag">95% confidence interval</span><span class="tag">Business impact</span></div>
+        </div>
+      </section>
+
+      <section class="cloud-library" aria-labelledby="library-title">
+        <div class="cloud-library-heading"><p class="eyebrow">Project library</p><h2 id="library-title">Explore each experiment and its recommendation.</h2></div>
+
+        <!-- To add a future experiment, duplicate one project selector and its matching panel below. -->
+        <div class="tab-list cloud-project-tabs" role="tablist" aria-label="A/B testing case studies">
+          <button class="tab" id="landing-page-tab" type="button" role="tab" aria-controls="landing-page-panel" aria-selected="true"><span class="cloud-project-kicker">Product experience</span><strong>Landing Page A/B Test</strong><span class="cloud-project-copy">Test whether a new page increases buying and revenue.</span></button>
+          <button class="tab" id="marketing-ad-tab" type="button" role="tab" aria-controls="marketing-ad-panel" aria-selected="false"><span class="cloud-project-kicker">Marketing effectiveness</span><strong>Marketing Ad A/B Test</strong><span class="cloud-project-copy">Measure the sales caused by showing an advert.</span></button>
+        </div>
+
+        <article class="cloud-project-panel tab-panel" id="landing-page-panel" role="tabpanel" aria-labelledby="landing-page-tab">
+          <div class="case-section cloud-panel-intro">
+            <div><p class="eyebrow">Landing page A/B test</p><h2>Does the new page lead to more purchases and more revenue?</h2></div>
+            <div><p>294,478 website visitors were randomly shown either the old landing page or a new version. The analysis checks conversion, revenue per visitor and whether the result holds across device, country, age and gender.</p><div class="tags"><span class="tag">294,478 visitors</span><span class="tag">Old page</span><span class="tag">New page</span><span class="tag">Conversion</span><span class="tag">Revenue per visitor</span></div></div>
+          </div>
+          <div class="case-stat-grid" aria-label="Landing page test results">
+            <div class="case-stat"><strong>11.87% → 17.95%</strong><span>conversion rate, old page to new page</span></div>
+            <div class="case-stat"><strong>+6.08 pp</strong><span>conversion uplift; 95% CI +5.82 to +6.33 pp</span></div>
+            <div class="case-stat"><strong>340,923</strong><span>extra revenue attributed to the new page</span></div>
+          </div>
+          <div class="analysis-steps">
+            <article class="analysis-step"><span>Data checks</span><h3>Validate the experiment records</h3><p>Checked missing values, duplicate visitors, incorrect page assignments and how long the test ran.</p></article>
+            <article class="analysis-step"><span>Design checks</span><h3>Confirm the test can detect change</h3><p>The sample-ratio-mismatch check passed at p = 0.25, and the sample was large enough to detect a one percentage point change.</p></article>
+            <article class="analysis-step"><span>Conversion</span><h3>Measure the uplift</h3><p>A two-sided two-proportion z-test found a statistically significant conversion increase, with p &lt; 0.001.</p></article>
+            <article class="analysis-step"><span>Revenue</span><h3>Check whether more buyers meant more value</h3><p>Revenue per visitor rose from 4.45 to 6.76. Average order value stayed almost unchanged, so the increase came from more people buying.</p></article>
+          </div>
+          <section class="case-section" aria-labelledby="landing-limitations-title">
+            <div><p class="eyebrow">Limitations</p><h2 id="landing-limitations-title">The dataset needs a cautious read before a real rollout.</h2></div>
+            <div><ul class="case-list"><li>The data appears synthetic: the test lasted two years and the conversion uplift is unusually consistent across customer groups.</li><li>A two-year test would be too long in practice because prices, customers and the website could change during the experiment.</li><li>No cost data is available, so the return on building the new page cannot be calculated.</li></ul></div>
+          </section>
+          <div class="case-callout"><p class="eyebrow">Recommendation</p><h3>Switch all visitors to the new landing page.</h3><p>The new page generated about 8,966 additional sales and the increase was consistent across the customer groups examined.</p></div>
+        </article>
+
+        <article class="cloud-project-panel tab-panel" id="marketing-ad-panel" role="tabpanel" aria-labelledby="marketing-ad-tab" hidden>
+          <div class="case-section cloud-panel-intro">
+            <div><p class="eyebrow">Marketing ad A/B test</p><h2>Do adverts create extra purchases or reach people who would buy anyway?</h2></div>
+            <div><p>588,101 users were randomly assigned to see either an advert or a public service announcement in the same placement. The comparison estimates the incremental sales caused by the advert rather than simply counting buyers in the ad group.</p><div class="tags"><span class="tag">588,101 users</span><span class="tag">Ad group</span><span class="tag">PSA control</span><span class="tag">Conversion</span><span class="tag">Incremental sales</span></div></div>
+          </div>
+          <div class="case-stat-grid" aria-label="Marketing ad test results">
+            <div class="case-stat"><strong>1.79% → 2.55%</strong><span>conversion rate, PSA control to advert</span></div>
+            <div class="case-stat"><strong>+0.77 pp</strong><span>conversion uplift; 95% CI +0.59 to +0.94 pp</span></div>
+            <div class="case-stat"><strong>4,343</strong><span>sales estimated to be caused by the advert</span></div>
+          </div>
+          <div class="analysis-steps">
+            <article class="analysis-step"><span>Data checks</span><h3>Review the user-level records</h3><p>Checked missing values and duplicate users before comparing the treatment and control groups.</p></article>
+            <article class="analysis-step"><span>Test design</span><h3>Assess the uneven split</h3><p>The study used a 96% advert group and 4% PSA group, limiting possible lost sales while retaining a control comparison.</p></article>
+            <article class="analysis-step"><span>Conversion</span><h3>Test the difference</h3><p>A two-sided two-proportion z-test found a statistically significant increase in conversion, with p = 1.7 × 10⁻¹³.</p></article>
+            <article class="analysis-step"><span>Incrementality</span><h3>Separate caused sales from baseline demand</h3><p>About 4,343 of 14,423 ad-group sales were estimated to be caused by the advert; the rest would likely have happened without it.</p></article>
+          </div>
+          <section class="case-section" aria-labelledby="marketing-limitations-title">
+            <div><p class="eyebrow">Limitations</p><h2 id="marketing-limitations-title">The campaign result is positive, but profitability cannot be confirmed.</h2></div>
+            <div><ul class="case-list"><li>The planned group split is not documented, so the sample-ratio-mismatch check relies on the 96/4 ratio observed in the data.</li><li>No dates are available, so the test duration and changes over time cannot be checked.</li><li>No cost or price data is available, so campaign profit cannot be calculated.</li></ul></div>
+          </section>
+          <div class="case-callout"><p class="eyebrow">Recommendation</p><h3>Continue the campaign when the profit from extra sales exceeds advertising cost.</h3><p>The advert increased conversion by about 43% and generated an estimated 4,343 incremental sales.</p></div>
+        </article>
+      </section>
+
+      <div class="case-footer-cta"><h2>Want to see more of the portfolio?</h2><div class="case-footer-actions"><a class="button solid" href="../index.html#work">Back to projects <span class="arrow" aria-hidden="true">→</span></a><a class="button repository-link" href="https://github.com/anigold-data/AB_Testing_Projects.git" target="_blank" rel="noopener noreferrer">View Repository</a></div></div>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-inner"><span>© <span id="year"></span> Opeyemi Aniwura.</span><div class="socials"><a href="https://github.com/anigold-data" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/opeyemi-aniwura-m-sc-868235170" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:aniwurakehinde@gmail.com">Email</a></div></div></footer>
+    <script src="../assets/js/portfolio.js" defer></script>
+  </body>
+</html>

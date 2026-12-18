@@ -429,6 +429,46 @@ section {
   letter-spacing:-.09em;
   line-height:.78;
 }
+.experiment-card {
+  position:relative;
+  display:flex;
+  min-height:240px;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  padding:20px;
+  background:linear-gradient(135deg,#875f45 0%,#593722 100%);
+  color:var(--paper);
+}
+.experiment-card::after {
+  position:absolute;
+  right:-55px;
+  bottom:-80px;
+  width:210px;
+  height:210px;
+  border:1px solid rgba(248,247,243,.45);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(248,247,243,.1),0 0 0 70px rgba(248,247,243,.06);
+  content:"";
+}
+.experiment-card span,
+.experiment-card strong,
+.experiment-card small {
+  position:relative;
+  z-index:1;
+}
+.experiment-card span,
+.experiment-card small {
+  font-family:"DM Mono",monospace;
+  font-size:.62rem;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+.experiment-card strong {
+  font-size:2.7rem;
+  letter-spacing:-.09em;
+  line-height:.78;
+}
 .project:hover .project-image img {
   transform:scale(1.04);
 }
